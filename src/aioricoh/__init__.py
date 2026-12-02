@@ -5,7 +5,7 @@ from .parse import Page, parse_page, parse_status
 
 __all__ = ["RicohWim", "RicohError", "RicohAuthError", "ApplyResult", "PAGES", "Page", "parse_page", "parse_status",
            "RicohSnmp", "SnmpAuth"]
-__version__ = "0.7.4"
+__version__ = "0.7.5"
 
 
 def __getattr__(name):            # SNMP needs pysnmp; import it only when used

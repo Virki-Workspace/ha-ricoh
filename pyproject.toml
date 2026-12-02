@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "aioricoh"
-version = "0.7.4"
+version = "0.7.5"
 description = "Read and manage Ricoh printers and MFPs (also Savin, Lanier, Gestetner, Nashuatec, Rex-Rotary, Infotec) without a browser: Web Image Monitor and SNMP, async."
 readme = "README.md"
 license = {text = "MIT"}
