@@ -424,8 +424,10 @@ class RicohSoap:
 
     async def access_capabilities(self) -> list[str]:
         """Which functions the device can restrict per user (copier, printer, scanner, fax, document_server)."""
-        objs, cap = await self._read_class(DEVICE_ACCESS)
-        names = {c.get("name", "") for c in cap} | {k for o in objs for k in o.fields}
+        async with self._sess(NS_DM, "/DH/devicemanagement", write=False) as sid:   # the field list is enough
+            oids = await self._objects(sid, DEVICE_ACCESS)
+            cap = await self._capability(sid, oids[0]) if oids else []
+        names = {c.get("name", "") for c in cap}
         return [fn for fn, fields in ACCESS_FIELDS.items() if names & set(fields)]
 
     async def user_access(self) -> list[dict]:

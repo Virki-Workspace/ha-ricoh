@@ -3,12 +3,19 @@
 All notable changes to the Ricoh integration and the `aioricoh` library. The newest version is on top. Versions follow
 [semantic versioning](https://semver.org/); each version is a tagged release on GitHub, which HACS offers as an update.
 
+## Unreleased
+
+### Changed
+- Access per user asks the device only for the list of restrictable fields (one call) instead of reading every
+  application restriction; on the MP C3003 those entries refuse every field, which cost about 20 seconds.
+
 ## 0.7.8 – 2026-12-02
 
 ### Fixed
 - **Access per user** answers on the MP C3003. Measured with the 0.7.7 log: login 8 s, about 25 calls of 1 s, total
   about 40 s; but one entry refused every field, and that failed the whole list. Such entries are now skipped (logged
-  at debug level) and the other users are returned.
+  at debug level) and the other users are returned. Checked on the MP C3003 (Tuinlaan): answers in about 25 s, no
+  errors; the list is empty there because the device uses no user codes.
 
 ## 0.7.7 – 2026-12-02
 
