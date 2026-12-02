@@ -1,0 +1,449 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Ricoh printer or multifunctional",
+        "description": "Address of the printer. The administrator account is optional (read-only works without). Each printer has its own account. SNMP: community (v2c) or a v3 user with keys.",
+        "data": {
+          "host": "Host",
+          "username": "Administrator user name",
+          "password": "Password",
+          "snmp_community": "SNMP community",
+          "snmp_user": "SNMPv3 user",
+          "snmp_auth_key": "SNMPv3 auth key",
+          "snmp_priv_key": "SNMPv3 privacy key"
+        }
+      },
+      "reconfigure": {
+        "title": "Change printer",
+        "description": "Change the address or the accounts. The administrator account is the printer's own (as in its web page); with it the integration can change settings.",
+        "data": {
+          "host": "Host",
+          "username": "Administrator user name",
+          "password": "Password",
+          "snmp_community": "SNMP community",
+          "snmp_user": "SNMPv3 user",
+          "snmp_auth_key": "SNMPv3 auth key",
+          "snmp_priv_key": "SNMPv3 privacy key"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "The printer answers neither its web page nor SNMP.",
+      "invalid_auth": "The printer refused this account."
+    },
+    "abort": {
+      "already_configured": "This printer is already set up.",
+      "reconfigure_successful": "Changed."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Options",
+        "data": {
+          "icon": "Icon (auto picks one from the model)",
+          "protected_labels": "Protected fields (commas; keep their value)",
+          "forbidden_words": "Forbidden words in mail, scan and system fields (commas)"
+        }
+      }
+    }
+  },
+  "services": {
+    "get_settings": {
+      "name": "Read settings",
+      "description": "Read a settings page.",
+      "fields": {
+        "device_id": {
+          "name": "Printer",
+          "description": ""
+        },
+        "page": {
+          "name": "Page",
+          "description": "e.g. ipv4, bonjour, email"
+        },
+        "as_admin": {
+          "name": "As administrator",
+          "description": ""
+        }
+      }
+    },
+    "get_form": {
+      "name": "Read edit form",
+      "description": "Fields, values and choices of a page.",
+      "fields": {
+        "device_id": {
+          "name": "Printer",
+          "description": ""
+        },
+        "page": {
+          "name": "Page",
+          "description": ""
+        }
+      }
+    },
+    "set_settings": {
+      "name": "Change settings",
+      "description": "Without confirm only a preview; with confirm sent and read back.",
+      "fields": {
+        "device_id": {
+          "name": "Printer",
+          "description": ""
+        },
+        "page": {
+          "name": "Page",
+          "description": ""
+        },
+        "changes": {
+          "name": "Changes",
+          "description": "label or field name: value"
+        },
+        "confirm": {
+          "name": "Confirm",
+          "description": ""
+        }
+      }
+    },
+    "wim_call": {
+      "name": "Raw WIM call",
+      "description": "GET reads, POST changes (preview first).",
+      "fields": {
+        "device_id": {
+          "name": "Printer",
+          "description": ""
+        },
+        "method": {
+          "name": "Method",
+          "description": ""
+        },
+        "path": {
+          "name": "Path",
+          "description": ""
+        },
+        "data": {
+          "name": "Form",
+          "description": ""
+        },
+        "form_page": {
+          "name": "Page for wimToken",
+          "description": ""
+        },
+        "confirm": {
+          "name": "Confirm",
+          "description": ""
+        }
+      }
+    },
+    "address_book": {
+      "name": "Read address book",
+      "description": "All address book entries (no passwords).",
+      "fields": {
+        "device_id": {
+          "name": "Printer",
+          "description": ""
+        }
+      }
+    },
+    "address_book_add": {
+      "name": "Address book: add",
+      "description": "Add a person with e-mail and/or user code; preview first.",
+      "fields": {
+        "device_id": {
+          "name": "Printer",
+          "description": ""
+        },
+        "name": {
+          "name": "Name",
+          "description": ""
+        },
+        "email": {
+          "name": "E-mail address",
+          "description": ""
+        },
+        "display_name": {
+          "name": "Key display",
+          "description": ""
+        },
+        "user_code": {
+          "name": "User code",
+          "description": ""
+        },
+        "confirm": {
+          "name": "Confirm",
+          "description": ""
+        }
+      }
+    },
+    "address_book_update": {
+      "name": "Address book: change",
+      "description": "Change properties of one entry; preview first.",
+      "fields": {
+        "device_id": {
+          "name": "Printer",
+          "description": ""
+        },
+        "entry_id": {
+          "name": "Entry",
+          "description": ""
+        },
+        "changes": {
+          "name": "Changes",
+          "description": ""
+        },
+        "confirm": {
+          "name": "Confirm",
+          "description": ""
+        }
+      }
+    },
+    "address_book_delete": {
+      "name": "Address book: delete",
+      "description": "Delete entries; preview first; cannot be undone.",
+      "fields": {
+        "device_id": {
+          "name": "Printer",
+          "description": ""
+        },
+        "entry_ids": {
+          "name": "Entries",
+          "description": ""
+        },
+        "confirm": {
+          "name": "Confirm",
+          "description": ""
+        }
+      }
+    },
+    "user_counters": {
+      "name": "Counters per user",
+      "description": "Page counters per user code.",
+      "fields": {
+        "device_id": {
+          "name": "Printer",
+          "description": ""
+        }
+      }
+    },
+    "user_counters_reset": {
+      "name": "Reset counters per user",
+      "description": "Reset users' counters (or all); preview first.",
+      "fields": {
+        "device_id": {
+          "name": "Printer",
+          "description": ""
+        },
+        "users": {
+          "name": "Users",
+          "description": ""
+        },
+        "confirm": {
+          "name": "Confirm",
+          "description": ""
+        }
+      }
+    },
+    "user_access": {
+      "name": "Access per user",
+      "description": "Which functions each user may use.",
+      "fields": {
+        "device_id": {
+          "name": "Printer",
+          "description": ""
+        }
+      }
+    },
+    "user_access_set": {
+      "name": "Change access per user",
+      "description": "Allow or block functions for one user; preview first.",
+      "fields": {
+        "device_id": {
+          "name": "Printer",
+          "description": ""
+        },
+        "user": {
+          "name": "User",
+          "description": ""
+        },
+        "allow": {
+          "name": "Allow",
+          "description": ""
+        },
+        "confirm": {
+          "name": "Confirm",
+          "description": ""
+        }
+      }
+    },
+    "explore": {
+      "name": "Explore pages",
+      "description": "Map every page of the printer in the background (read-only, for developers); then read the result in slices. Also saved under /config/ricoh_explore.",
+      "fields": {
+        "device_id": {
+          "name": "Printer",
+          "description": ""
+        },
+        "action": {
+          "name": "Start or read the result",
+          "description": ""
+        },
+        "as_admin": {
+          "name": "As administrator",
+          "description": ""
+        },
+        "offset": {
+          "name": "From page",
+          "description": ""
+        },
+        "limit": {
+          "name": "Number of pages",
+          "description": ""
+        }
+      }
+    },
+    "privacy_review": {
+      "name": "Privacy review",
+      "description": "Read-only advice on DNS, time server, network announcements and old protocols, with the settings to change (privacy-friendly defaults).",
+      "fields": {
+        "device_id": {
+          "name": "Printer",
+          "description": ""
+        }
+      }
+    },
+    "print": {
+      "name": "Print",
+      "description": "Print plain text, or a PDF, PostScript or PCL file from /config/www or /media (the printer must support the language).",
+      "fields": {
+        "device_id": {
+          "name": "Printer",
+          "description": ""
+        },
+        "text": {
+          "name": "Text",
+          "description": ""
+        },
+        "file": {
+          "name": "File",
+          "description": ""
+        },
+        "copies": {
+          "name": "Copies",
+          "description": ""
+        }
+      }
+    }
+  },
+  "entity": {
+    "switch": {
+      "bonjour": {
+        "name": "Bonjour (AirPrint discovery)"
+      },
+      "ssdp": {
+        "name": "SSDP discovery"
+      },
+      "smb": {
+        "name": "SMB (scan to folder)"
+      },
+      "hide_personal_info": {
+        "name": "Hide personal data on web page"
+      }
+    },
+    "number": {
+      "sleep_timer": {
+        "name": "Sleep timer"
+      },
+      "web_logout": {
+        "name": "Web page logout time"
+      }
+    },
+    "text": {
+      "time_server": {
+        "name": "Time server (NTP)"
+      }
+    },
+    "button": {
+      "test_page": {
+        "name": "Print test page"
+      },
+      "check_now": {
+        "name": "Check settings and privacy"
+      },
+      "explore": {
+        "name": "Explore all pages"
+      },
+      "print_report": {
+        "name": "Print status report"
+      },
+      "show_address_book": {
+        "name": "Show address book"
+      },
+      "restart": {
+        "name": "Restart printer"
+      },
+      "cancel_job": {
+        "name": "Cancel current print job"
+      },
+      "cancel_all_jobs": {
+        "name": "Cancel all print jobs"
+      }
+    },
+    "sensor": {
+      "clock_offset": {
+        "name": "Clock offset"
+      },
+      "privacy_findings": {
+        "name": "Privacy and security findings",
+        "state": {
+          "ok": "OK",
+          "advice": "Advice",
+          "warning": "Warning"
+        }
+      },
+      "waste_toner": {
+        "name": "Waste toner bottle space left"
+      },
+      "installed_options": {
+        "name": "Installed options"
+      },
+      "print_queue": {
+        "name": "Print queue"
+      },
+      "last_jobs": {
+        "name": "Last job"
+      }
+    },
+    "image": {
+      "picture": {
+        "name": "Picture"
+      },
+      "panel_screen": {
+        "name": "Panel screen"
+      }
+    },
+    "event": {
+      "alert": {
+        "name": "Alert",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "critical": "Critical",
+              "warning": "Warning",
+              "other": "Other"
+            }
+          }
+        }
+      }
+    },
+    "binary_sensor": {
+      "online": {
+        "name": "Online"
+      }
+    }
+  },
+  "issues": {
+    "needs_attention": {
+      "title": "{printer}: {reasons}",
+      "description": "What is going on: {reasons}.\n\nThis notice disappears by itself once the printer no longer reports it (for example after a new cartridge is fitted)."
+    }
+  }
+}

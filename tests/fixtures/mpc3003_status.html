@@ -1,0 +1,509 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <title>Status</title>
+    <style type="text/css"></style>
+    <meta http-equiv="Content-Script-Type" content="text/javascript">
+    <meta http-equiv="Cache-Control" content="no-cache">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="-1">
+    <script language="JavaScript" src="/scripts/common.js" type="text/javascript"></script>
+    <script language="JavaScript" src="/scripts/reload.js" type="text/javascript"></script>
+    <link href="/css/common.css" type="text/css" rel="stylesheet">
+    <script language="Javascript" type="text/javascript">
+		function reloadPage(){
+			location.reload();
+		}
+	</script>
+    <script xmlns:axsl="http://localhost" language="javascript" type="text/javascript">
+		var wsMenu_jumpUrl_control = "";
+
+		function wsMenu_jumpUrl(url, timeout) {
+			var urlMark="(".concat(url).concat(")");
+
+			if(timeout==0) { timeout=1000; }
+			if(wsMenu_jumpUrl_control.search(urlMark)==-1) {
+				wsMenu_jumpUrl_control=wsMenu_jumpUrl_control.concat(urlMark);
+				setTimeout("wsMenu_jumpUrl_enableLink('".concat(urlMark).concat("')"), timeout);
+				location = url;
+			}
+		}
+		function wsMenu_jumpUrl_enableLink(urlMark) {
+			wsMenu_jumpUrl_control=wsMenu_jumpUrl_control.replace(urlMark, "");
+		}
+		function wsMenu_jumpUrl_init() {
+			wsMenu_jumpUrl_control = "";
+		}
+	</script>
+    <script xmlns:axsl="http://localhost" type="text/javascript" language="javascript">
+	
+	function menuParent_MouseOver(obj)
+	{
+		var selfMenu = $(obj);
+		var menus = selfMenu.parent().find(".li_menu");
+		var uls = selfMenu.find("ul");
+		var lastLi = selfMenu.find("li:last");
+		
+		menus.each(function()
+		{
+			if( selfMenu.get(0) != $(this).get(0) )
+			{
+				menuParent_MouseOut($(this).get(0));
+				mouseOutTransfer($(this).find("a.rollover"));
+			}
+		});
+		
+		uls.removeClass("display-n");
+		lastLi.css("borderBottom","none");
+		
+		var childs = selfMenu.find(".submenu li");
+		var clientwidth = 190;
+		if( !selfMenu.attr("widthCheck") )
+		{
+			childs.each(function()
+			{
+				if( $(this).width() > clientwidth )
+				{
+					clientwidth = $(this).width();
+				}
+			});
+			
+			childs.each(function()
+			{
+				$(this).width( clientwidth );
+				if( $(this).width() != clientwidth )
+				{
+					$(this).width( clientwidth + ( clientwidth - $(this).width() ) );
+				}
+			});
+			selfMenu.attr("widthCheck","complete");
+		}
+
+	}
+	function menuParent_MouseOut(obj)
+	{
+		var uls = $(obj).find("ul");
+		uls.addClass("display-n");
+	}
+	
+	function menuChild_MouseOver(obj)
+	{
+		var parent = $(obj).parents(".li_menu");
+		var a_parent = parent.find(".a_parent");
+		mouseOverTransfer(a_parent);
+	}
+	function menuChild_MouseOut(obj)
+	{
+		var parent = $(obj).parents(".li_menu");
+		var a_parent = parent.find(".a_parent");
+		mouseOutTransfer(a_parent);
+	}
+	
+var preReloadImage = new Array();
+var idx = 0;
+for( idx = 1; 7 > idx; idx++ )
+{
+	preReloadImage[idx] = new Image();
+	preReloadImage[idx].src = "/images/homemenu0"+idx+"-r.gif";
+}
+preReloadImage[idx] = new Image();
+preReloadImage[idx].src = "/images/homemenuarrow-r.gif";
+idx++;
+preReloadImage[idx] = new Image();
+preReloadImage[idx].src = "/images/homemenuSubBG-r.gif";
+
+	</script>
+    <meta http-equiv="Content-Script-Type" content="text/javascript">
+    <meta http-equiv="Cache-Control" content="no-cache">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="-1">
+    <script language="JavaScript" src="/scripts/common.js" type="text/javascript"></script>
+    <script language="JavaScript" src="/scripts/reload.js" type="text/javascript"></script>
+    <script language="JavaScript" src="/scripts/ajax.js" type="text/javascript"></script>
+    <link href="/css/common.css" type="text/css" rel="stylesheet">
+    <script language="Javascript" type="text/javascript">
+		function reloadPage(){
+			location.reload();
+		}
+	</script>
+    <script language="JavaScript" type="text/javascript">
+var buttonImg = new Array();
+	buttonImg[0]= new Image();
+	buttonImg[0].src = "/images/gotoPageTop.gif";
+	buttonImg[1]= new Image();
+	buttonImg[1].src = "/images/gotoPageTop-r.gif";
+
+
+function openNew(url) {
+	window.open(url,'linkPageWnd','toolbar=yes,location=yes,directories=yes,status=yes,menubar=yes,scrollbars=yes,resizable=yes');
+}
+</script>
+    <style type="text/css">
+		table.defaultTableButton {
+			font-size:12px;
+			border-style: solid;
+			border-width: 1px;
+			border-color: #8D8D8D;
+			cursor:pointer;
+		}
+		table.defaultTableButton td.defaultTableButton {
+			padding: 0px 8px 0px 8px;
+			vertical-align: middle;
+			background-color: #808080;
+			background-image: URL(/images/buttonBGwhite.gif);
+			background-repeat: repeat-x;
+			text-align: center;
+			overflow: hidden;
+		}
+		table.defaultTableButtonSelected {
+			font-size:12px;
+			border-style: solid;
+			border-width: 1px;
+			border-color: #8D8D8D;
+			cursor:pointer;
+		}
+		table.defaultTableButtonSelected td.defaultTableButtonSelected {
+			padding: 0px 8px 0px 8px;
+			vertical-align: middle;
+			background-color: #F7EEB2;
+			text-align: center;
+			overflow: hidden;
+		}
+		table.defaultTableButton a.defaultTableButton {
+			text-decoration: none;
+			color: black;
+			white-space: nowrap;
+		}
+		table.defaultTableButtonSelected a.defaultTableButton {
+			text-decoration: none;
+			color: black;
+			white-space: nowrap;
+		}
+		table.defaultTableButton a.defaultTableCommandButton {
+			text-decoration: none;
+			font-weight: bold;
+			color: black;
+			white-space: nowrap;
+		}
+		table.defaultTableButtonSelected a.defaultTableCommandButton {
+			text-decoration: none;
+			font-weight: bold;
+			color: black;
+			white-space: nowrap;
+		}
+	</style>
+    <link rel="stylesheet" type="text/css" href="/css/sidemenu.css" media="screen,tv">
+    <link href="/css/cmnParts.css" type="text/css" rel="stylesheet">
+    <link href="/css/common.css" type="text/css" rel="stylesheet">
+    <script language="javascript">
+				function onBodyLoad() {
+					
+					wsMenu_jumpUrl_init();
+				}
+			</script>
+  </head>
+  <body onLoad="onBodyLoad();">
+    <a name="TOP" id="TOP"></a>
+    <div id="wrap">
+      <div id="frame_top">
+        <div id="h4tab">
+          <div id="h4">
+            <h4>Status</h4>
+          </div>
+          <ul>
+            <li>
+              <a xmlns:axsl="http://localhost" class="commandLabel" onmouseover="changeImage(reloadButton4Admin,'img9999-reload',0)" onmouseout="changeImage(reloadButton4Admin,'img9999-reload',1)" href="javascript:wsMenu_jumpUrl('../../websys/webArch/getStatus.cgi')">
+                <nobr><img border="0" src="/images/btnReload.gif" name="img9999-reload" alt="" title="" height="20" class="ver-algn-m">Refresh</nobr>
+              </a>
+            </li>
+            <li>
+              <a xmlns:axsl="http://localhost" class="commandLabel" onmouseover="changeImage(helpButton,'img9999',0)" onmouseout="changeImage(helpButton,'img9999',1)" href="javascript:toHelp('..','top0000.html')">
+                <nobr><img border="0" src="/images/helpBtnSetting.gif" name="img9999" alt="Help" title="Help" height="20" class="ver-algn-m"></nobr>
+              </a>
+            </li>
+          </ul>
+        </div>
+        <div id="button">
+          <ul>
+            <li>
+              <input type="button" class="defaultButton" onClick="javascript:wsMenu_jumpUrl('../../websys/webArch/topPage.cgi')" name="Back" value="Back">
+            </li>
+          </ul>
+        </div>
+        <p class="clear Bodder"><img src="/images/settingDivision.gif" alt=""></p>
+      </div>
+      <div class="clear listarea pdg-T1e mgn-T1eB1e">
+        <div class="listheader">
+          <h5>Alert</h5>
+          <a href="#TOP" class="commandLabel float-r gotoPageTop ver-algn-m mgn-R5px" title="To Top of the Page" alt="To Top of the Page"></a>
+        </div>
+        <ul class="listbox">
+          <a name="linkStateWarn"></a>
+          <li class="listboxli listBodder">
+            <div>
+              <dl>
+                <dt class="listboxdtl"><img src="/images/settingBullet.gif" alt="" width="12" height="12" class="ver-algn-m">Alert</dt>
+                <dd class="listboxddl"></dd>
+              </dl>
+            </div>
+          </li>
+          <a name="linkStateMsg"></a>
+          <li class="listboxli">
+            <div>
+              <dl>
+                <dt class="listboxdtl"><img src="/images/settingBullet.gif" alt="" width="12" height="12" class="ver-algn-m">Messages</dt>
+                <dd class="listboxddl"></dd>
+              </dl>
+            </div>
+          </li>
+        </ul>
+        <div class="listheader mgn-T1e">
+          <h5>Status</h5>
+          <a href="#TOP" class="commandLabel float-r gotoPageTop ver-algn-m mgn-R5px" title="To Top of the Page" alt="To Top of the Page"></a>
+        </div>
+        <ul class="listbox">
+          <li class="listboxli">
+            <div>
+              <dl>
+                <dt class="listboxdtl"><img src="/images/settingBullet.gif" alt="" width="12" height="12" class="ver-algn-m">Status</dt>
+                <dd class="listboxddl"></dd>
+              </dl>
+            </div>
+            <ul class="listboxS">
+              <a name="linkSystem"></a>
+              <li class="listboxli listBodder">
+                <div>
+                  <dl>
+                    <dt class="listboxdtm">System</dt>
+                    <dd class="listboxddm"><img src="/images/deviceStReady16.gif" alt="" width="16" height="16" class="ver-algn-m mgn-R10px">Status OK</dd>
+                  </dl>
+                </div>
+              </li>
+              <li class="listboxli listBodder">
+                <div>
+                  <dl>
+                    <dt class="listboxdtm">Printer</dt>
+                    <dd class="listboxdd float-l hgt-a wdh745px">
+                      <div class="float-l wdh30pe"><img src="/images/deviceStOther16.gif" alt="" width="16" height="16" class="ver-algn-m mgn-R10px">Alert</div>
+                      <div class="mgn-L36pe">
+                        <ul>
+                          <li>Energy Saver Mode</li>
+                          <li>No Paper: Tray 1</li>
+                        </ul>
+                      </div>
+                    </dd>
+                  </dl>
+                </div>
+              </li>
+              <li class="listboxli listBodder">
+                <div>
+                  <dl>
+                    <dt class="listboxdtm">Copier</dt>
+                    <dd class="listboxdd float-l hgt-a wdh745px">
+                      <div class="float-l wdh30pe"><img src="/images/deviceStOther16.gif" alt="" width="16" height="16" class="ver-algn-m mgn-R10px">Alert</div>
+                      <div class="mgn-L36pe">
+                        <ul>
+                          <li>No Paper: Tray 1</li>
+                          <li>Energy Saver Mode</li>
+                        </ul>
+                      </div>
+                    </dd>
+                  </dl>
+                </div>
+              </li>
+              <li class="listboxli listBodder">
+                <div>
+                  <dl>
+                    <dt class="listboxdtm">Scanner</dt>
+                    <dd class="listboxdd float-l hgt-a wdh745px">
+                      <div class="float-l wdh30pe"><img src="/images/deviceStPsave16.gif" alt="" width="16" height="16" class="ver-algn-m mgn-R10px">Energy Saver Mode</div>
+                      <div class="mgn-L36pe">
+                        <ul>
+                          <li>Energy Saver Mode</li>
+                        </ul>
+                      </div>
+                    </dd>
+                  </dl>
+                </div>
+              </li>
+            </ul>
+          </li>
+        </ul>
+        <ul class="listbox">
+          <li class="listboxli">
+            <a name="linkToner"></a>
+            <div>
+              <dl>
+                <dt class="listboxdtl"><img src="/images/settingBullet.gif" alt="" width="12" height="12" class="ver-algn-m">Toner</dt>
+                <dd class="listboxddl"></dd>
+              </dl>
+            </div>
+            <ul class="listboxS">
+              <li>
+                <div>
+                  <dl>
+                    <dd class="listboxddm">
+                      <div class="float-l"><img src="/images/spacer.gif" alt="" width="16" height="5" class="ver-algn-m"></div>
+                      <div style="margin:0px 10px; float:left;">0</div>
+                      <div style="margin:0px 55px; float:left;">50</div>
+                      <div style="margin:0px 5px; float:left;">100</div>
+                    </dd>
+                  </dl>
+                </div>
+              </li>
+              <li class="listboxli listBodder">
+                <div>
+                  <dl>
+                    <dt class="listboxdtm">Black</dt>
+                    <dd class="listboxddm"><div class="float-l" style="width:26px;"><img src="/images/deviceStToner_16.gif" alt="" width="16" height="16" class="ver-algn-m"></div>
+                      <div class="tonerArea"><img src="/images/deviceStTnBarK.gif" width="80" height="18" class="ver-algn-m mgn-R5p bdr-1px-666" alt="Status OK" title="Status OK"></div>
+                    </dd>
+                  </dl>
+                </div>
+              </li>
+              <li class="listboxli listBodder">
+                <div>
+                  <dl>
+                    <dt class="listboxdtm">Cyan</dt>
+                    <dd class="listboxddm"><div class="float-l" style="width:26px;"><img src="/images/deviceStToner_16.gif" alt="" width="16" height="16" class="ver-algn-m"></div>
+                      <div class="tonerArea"><img src="/images/deviceStTnBarC.gif" width="128" height="18" class="ver-algn-m mgn-R5p bdr-1px-666" alt="Status OK" title="Status OK"></div>
+                    </dd>
+                  </dl>
+                </div>
+              </li>
+              <li class="listboxli listBodder">
+                <div>
+                  <dl>
+                    <dt class="listboxdtm">Magenta</dt>
+                    <dd class="listboxddm"><div class="float-l" style="width:26px;"><img src="/images/deviceStToner_16.gif" alt="" width="16" height="16" class="ver-algn-m"></div>
+                      <div class="tonerArea"><img src="/images/deviceStTnBarM.gif" width="128" height="18" class="ver-algn-m mgn-R5p bdr-1px-666" alt="Status OK" title="Status OK"></div>
+                    </dd>
+                  </dl>
+                </div>
+              </li>
+              <li class="listboxli listBodder">
+                <div>
+                  <dl>
+                    <dt class="listboxdtm">Yellow</dt>
+                    <dd class="listboxddm"><div class="float-l" style="width:26px;"><img src="/images/deviceStToner_16.gif" alt="" width="16" height="16" class="ver-algn-m"></div>
+                      <div class="tonerArea"><img src="/images/deviceStTnBarY.gif" width="160" height="18" class="ver-algn-m mgn-R5p bdr-1px-666" alt="Status OK" title="Status OK"></div>
+                    </dd>
+                  </dl>
+                </div>
+              </li>
+            </ul>
+          </li>
+        </ul>
+        <ul class="listbox">
+          <li class="listboxli listBodder">
+            <a name="linkWasteToner"></a>
+            <div>
+              <dl>
+                <dt class="listboxdtl"><img src="/images/settingBullet.gif" alt="" width="12" height="12" class="ver-algn-m">Waste Toner Bottle</dt>
+                <dd class="listboxddl"><img src="/images/deviceStWi16.gif" alt="" width="16" height="16" class="ver-algn-m mgn-R10px">Status OK</dd>
+              </dl>
+            </div>
+          </li>
+        </ul>
+        <ul class="listbox">
+          <li class="listboxli">
+            <a name="linkInTray"></a>
+            <div>
+              <dl>
+                <dt class="listboxdtl"><img src="/images/settingBullet.gif" alt="" width="12" height="12" class="ver-algn-m">Input Tray</dt>
+                <dd class="listboxddl"></dd>
+              </dl>
+            </div>
+            <ul class="listboxS">
+              <li class="listboxli listBodder">
+                <div>
+                  <dl>
+                    <dt class="listboxdtm">Paper Tray 1</dt>
+                    <dd class="listboxddm"><img alt="Out of Paper" title="Out of Paper" src="/images/deviceStPend16.gif" class="ver-algn-m mgn-R10px" width="16" height="16">A4<img alt="Long Edge Feed" title="Long Edge Feed" src="/images/deviceStDV.gif" class="ver-algn-m mgn-L10px" width="16" height="16"><span class="mgn-L10px"></span>
+                    </dd>
+                  </dl>
+                </div>
+              </li>
+              <li class="listboxli listBodder">
+                <div>
+                  <dl>
+                    <dt class="listboxdtm">Paper Tray 2</dt>
+                    <dd class="listboxddm"><img alt="Status OK" title="Status OK" src="/images/deviceStP75_16.gif" class="ver-algn-m mgn-R10px" width="16" height="16">A4<img alt="Long Edge Feed" title="Long Edge Feed" src="/images/deviceStDV.gif" class="ver-algn-m mgn-L10px" width="16" height="16"><span class="mgn-L10px"></span>
+                    </dd>
+                  </dl>
+                </div>
+              </li>
+              <li class="listboxli listBodder">
+                <div>
+                  <dl>
+                    <dt class="listboxdtm">Paper Tray 3</dt>
+                    <dd class="listboxddm"><img alt="Almost Out of Paper" title="Almost Out of Paper" src="/images/deviceStPNend16.gif" class="ver-algn-m mgn-R10px" width="16" height="16">A3<img alt="Short Edge Feed" title="Short Edge Feed" src="/images/deviceStDH.gif" class="ver-algn-m mgn-L10px" width="16" height="16"><span class="mgn-L10px"></span>
+                    </dd>
+                  </dl>
+                </div>
+              </li>
+              <li class="listboxli listBodder">
+                <div>
+                  <dl>
+                    <dt class="listboxdtm">Paper Tray 4</dt>
+                    <dd class="listboxddm"><img alt="Status OK" title="Status OK" src="/images/deviceStP75_16.gif" class="ver-algn-m mgn-R10px" width="16" height="16">A3<img alt="Short Edge Feed" title="Short Edge Feed" src="/images/deviceStDH.gif" class="ver-algn-m mgn-L10px" width="16" height="16"><span class="mgn-L10px"></span>
+                    </dd>
+                  </dl>
+                </div>
+              </li>
+              <li class="listboxli listBodder">
+                <div>
+                  <dl>
+                    <dt class="listboxdtm">Bypass Tray</dt>
+                    <dd class="listboxddm"><img alt="Out of Paper" title="Out of Paper" src="/images/deviceStPend16.gif" class="ver-algn-m mgn-R10px" width="16" height="16">155.0 x 155.0 mm<span class="mgn-L10px"></span>
+                    </dd>
+                  </dl>
+                </div>
+              </li>
+            </ul>
+          </li>
+        </ul>
+        <ul class="listbox">
+          <li class="listboxli">
+            <a name="linkOutTray"></a>
+            <div>
+              <dl>
+                <dt class="listboxdtl"><img src="/images/settingBullet.gif" alt="" width="12" height="12" class="ver-algn-m">Output Tray</dt>
+                <dd class="listboxddl"></dd>
+              </dl>
+            </div>
+            <ul class="listboxS">
+              <li class="listboxli listBodder">
+                <div>
+                  <dl>
+                    <dt class="listboxdtm">Internal Tray 1</dt>
+                    <dd class="listboxddm"><img alt="Status OK" title="Status OK" src="/images/deviceStOt16.gif" width="16" height="16"></dd>
+                  </dl>
+                </div>
+              </li>
+              <li class="listboxli listBodder">
+                <div>
+                  <dl>
+                    <dt class="listboxdtm">Internal Tray 2</dt>
+                    <dd class="listboxddm"><img alt="Status OK" title="Status OK" src="/images/deviceStOt16.gif" width="16" height="16"></dd>
+                  </dl>
+                </div>
+              </li>
+            </ul>
+          </li>
+        </ul>
+        <div id="frame_btm">
+          <p class="Bodder clear"><img src="/images/settingDivision.gif" alt=""></p>
+          <div id="button">
+            <ul>
+              <li>
+                <input type="button" class="defaultButton" onClick="javascript:wsMenu_jumpUrl('../../websys/webArch/topPage.cgi')" name="Back" value="Back">
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

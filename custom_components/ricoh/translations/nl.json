@@ -1,0 +1,449 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Ricoh-printer of -multifunctional",
+        "description": "Adres van de printer. Het beheerdersaccount is optioneel (alleen lezen werkt zonder). Elke printer heeft een eigen account. SNMP: community (v2c) of een v3-gebruiker met sleutels.",
+        "data": {
+          "host": "Adres",
+          "username": "Gebruikersnaam beheerder",
+          "password": "Wachtwoord",
+          "snmp_community": "SNMP-community",
+          "snmp_user": "SNMPv3-gebruiker",
+          "snmp_auth_key": "SNMPv3-authenticatiesleutel",
+          "snmp_priv_key": "SNMPv3-privacysleutel"
+        }
+      },
+      "reconfigure": {
+        "title": "Printer aanpassen",
+        "description": "Adres of accounts aanpassen. Het beheerdersaccount is het account van de printer zelf (zoals in de beheerpagina); daarmee kan de integratie instellingen wijzigen.",
+        "data": {
+          "host": "Adres",
+          "username": "Gebruikersnaam beheerder",
+          "password": "Wachtwoord",
+          "snmp_community": "SNMP-community",
+          "snmp_user": "SNMPv3-gebruiker",
+          "snmp_auth_key": "SNMPv3-authenticatiesleutel",
+          "snmp_priv_key": "SNMPv3-privacysleutel"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "De printer reageert niet via de webpagina en niet via SNMP.",
+      "invalid_auth": "De printer weigert dit account."
+    },
+    "abort": {
+      "already_configured": "Deze printer is al ingesteld.",
+      "reconfigure_successful": "Aangepast."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Opties",
+        "data": {
+          "icon": "Pictogram (auto kiest er een op basis van het model)",
+          "protected_labels": "Beschermde velden (komma's; houden hun waarde)",
+          "forbidden_words": "Verboden woorden in mail-, scan- en systeemvelden (komma's)"
+        }
+      }
+    }
+  },
+  "services": {
+    "get_settings": {
+      "name": "Instellingen lezen",
+      "description": "Een instellingenpagina lezen.",
+      "fields": {
+        "device_id": {
+          "name": "Printer",
+          "description": ""
+        },
+        "page": {
+          "name": "Pagina",
+          "description": "bv. ipv4, bonjour, email"
+        },
+        "as_admin": {
+          "name": "Als beheerder",
+          "description": ""
+        }
+      }
+    },
+    "get_form": {
+      "name": "Bewerkformulier lezen",
+      "description": "Velden, waarden en keuzes van een pagina.",
+      "fields": {
+        "device_id": {
+          "name": "Printer",
+          "description": ""
+        },
+        "page": {
+          "name": "Pagina",
+          "description": ""
+        }
+      }
+    },
+    "set_settings": {
+      "name": "Instellingen wijzigen",
+      "description": "Zonder bevestiging alleen een voorbeeld; met bevestiging verstuurd en teruggelezen.",
+      "fields": {
+        "device_id": {
+          "name": "Printer",
+          "description": ""
+        },
+        "page": {
+          "name": "Pagina",
+          "description": ""
+        },
+        "changes": {
+          "name": "Wijzigingen",
+          "description": "label of veldnaam: waarde"
+        },
+        "confirm": {
+          "name": "Bevestigen",
+          "description": ""
+        }
+      }
+    },
+    "wim_call": {
+      "name": "Ruwe WIM-aanroep",
+      "description": "GET leest, POST wijzigt (voorbeeld eerst).",
+      "fields": {
+        "device_id": {
+          "name": "Printer",
+          "description": ""
+        },
+        "method": {
+          "name": "Methode",
+          "description": ""
+        },
+        "path": {
+          "name": "Pad",
+          "description": ""
+        },
+        "data": {
+          "name": "Formulier",
+          "description": ""
+        },
+        "form_page": {
+          "name": "Pagina voor wimToken",
+          "description": ""
+        },
+        "confirm": {
+          "name": "Bevestigen",
+          "description": ""
+        }
+      }
+    },
+    "address_book": {
+      "name": "Adresboek lezen",
+      "description": "Alle adresboekvermeldingen (zonder wachtwoorden).",
+      "fields": {
+        "device_id": {
+          "name": "Printer",
+          "description": ""
+        }
+      }
+    },
+    "address_book_add": {
+      "name": "Adresboek: toevoegen",
+      "description": "Persoon met e-mailadres en/of gebruikerscode toevoegen; eerst voorbeeld.",
+      "fields": {
+        "device_id": {
+          "name": "Printer",
+          "description": ""
+        },
+        "name": {
+          "name": "Naam",
+          "description": ""
+        },
+        "email": {
+          "name": "E-mailadres",
+          "description": ""
+        },
+        "display_name": {
+          "name": "Toetsnaam",
+          "description": ""
+        },
+        "user_code": {
+          "name": "Gebruikerscode",
+          "description": ""
+        },
+        "confirm": {
+          "name": "Bevestigen",
+          "description": ""
+        }
+      }
+    },
+    "address_book_update": {
+      "name": "Adresboek: wijzigen",
+      "description": "Eigenschappen van één vermelding wijzigen; eerst voorbeeld.",
+      "fields": {
+        "device_id": {
+          "name": "Printer",
+          "description": ""
+        },
+        "entry_id": {
+          "name": "Vermelding",
+          "description": ""
+        },
+        "changes": {
+          "name": "Wijzigingen",
+          "description": ""
+        },
+        "confirm": {
+          "name": "Bevestigen",
+          "description": ""
+        }
+      }
+    },
+    "address_book_delete": {
+      "name": "Adresboek: verwijderen",
+      "description": "Vermeldingen verwijderen; eerst voorbeeld; niet terug te draaien.",
+      "fields": {
+        "device_id": {
+          "name": "Printer",
+          "description": ""
+        },
+        "entry_ids": {
+          "name": "Vermeldingen",
+          "description": ""
+        },
+        "confirm": {
+          "name": "Bevestigen",
+          "description": ""
+        }
+      }
+    },
+    "user_counters": {
+      "name": "Tellers per gebruiker",
+      "description": "Paginatellers per gebruikerscode.",
+      "fields": {
+        "device_id": {
+          "name": "Printer",
+          "description": ""
+        }
+      }
+    },
+    "user_counters_reset": {
+      "name": "Tellers per gebruiker op nul",
+      "description": "Tellers van gebruikers (of iedereen) op nul; eerst voorbeeld.",
+      "fields": {
+        "device_id": {
+          "name": "Printer",
+          "description": ""
+        },
+        "users": {
+          "name": "Gebruikers",
+          "description": ""
+        },
+        "confirm": {
+          "name": "Bevestigen",
+          "description": ""
+        }
+      }
+    },
+    "user_access": {
+      "name": "Toegang per gebruiker",
+      "description": "Welke functies elke gebruiker mag gebruiken.",
+      "fields": {
+        "device_id": {
+          "name": "Printer",
+          "description": ""
+        }
+      }
+    },
+    "user_access_set": {
+      "name": "Toegang per gebruiker wijzigen",
+      "description": "Functies toestaan of blokkeren voor één gebruiker; eerst voorbeeld.",
+      "fields": {
+        "device_id": {
+          "name": "Printer",
+          "description": ""
+        },
+        "user": {
+          "name": "Gebruiker",
+          "description": ""
+        },
+        "allow": {
+          "name": "Toestaan",
+          "description": ""
+        },
+        "confirm": {
+          "name": "Bevestigen",
+          "description": ""
+        }
+      }
+    },
+    "explore": {
+      "name": "Pagina's verkennen",
+      "description": "Leest op de achtergrond alle pagina's van de printer (alleen lezen, voor ontwikkelaars); lees daarna het resultaat in delen. Ook opgeslagen in /config/ricoh_explore.",
+      "fields": {
+        "device_id": {
+          "name": "Printer",
+          "description": ""
+        },
+        "action": {
+          "name": "Starten of resultaat lezen",
+          "description": ""
+        },
+        "as_admin": {
+          "name": "Als beheerder",
+          "description": ""
+        },
+        "offset": {
+          "name": "Vanaf pagina",
+          "description": ""
+        },
+        "limit": {
+          "name": "Aantal pagina's",
+          "description": ""
+        }
+      }
+    },
+    "privacy_review": {
+      "name": "Privacycheck",
+      "description": "Alleen lezen: advies over DNS, tijdserver, netwerkaankondigingen en oude protocollen, met de instellingen om te wijzigen (privacyvriendelijke standaard).",
+      "fields": {
+        "device_id": {
+          "name": "Printer",
+          "description": ""
+        }
+      }
+    },
+    "print": {
+      "name": "Printen",
+      "description": "Print gewone tekst, of een PDF-, PostScript- of PCL-bestand uit /config/www of /media (de printer moet die taal kennen).",
+      "fields": {
+        "device_id": {
+          "name": "Printer",
+          "description": ""
+        },
+        "text": {
+          "name": "Tekst",
+          "description": ""
+        },
+        "file": {
+          "name": "Bestand",
+          "description": ""
+        },
+        "copies": {
+          "name": "Aantal",
+          "description": ""
+        }
+      }
+    }
+  },
+  "entity": {
+    "switch": {
+      "bonjour": {
+        "name": "Bonjour (AirPrint-vindbaarheid)"
+      },
+      "ssdp": {
+        "name": "SSDP-vindbaarheid"
+      },
+      "smb": {
+        "name": "SMB (scannen naar map)"
+      },
+      "hide_personal_info": {
+        "name": "Persoonsgegevens verbergen op webpagina"
+      }
+    },
+    "number": {
+      "sleep_timer": {
+        "name": "Slaaptimer"
+      },
+      "web_logout": {
+        "name": "Uitlogtijd webpagina"
+      }
+    },
+    "text": {
+      "time_server": {
+        "name": "Tijdserver (NTP)"
+      }
+    },
+    "button": {
+      "test_page": {
+        "name": "Testpagina printen"
+      },
+      "check_now": {
+        "name": "Instellingen en privacy controleren"
+      },
+      "explore": {
+        "name": "Alle pagina's verkennen"
+      },
+      "print_report": {
+        "name": "Statusrapport printen"
+      },
+      "show_address_book": {
+        "name": "Adresboek tonen"
+      },
+      "restart": {
+        "name": "Printer herstarten"
+      },
+      "cancel_job": {
+        "name": "Huidige printopdracht annuleren"
+      },
+      "cancel_all_jobs": {
+        "name": "Alle printopdrachten annuleren"
+      }
+    },
+    "sensor": {
+      "clock_offset": {
+        "name": "Klokafwijking"
+      },
+      "privacy_findings": {
+        "name": "Bevindingen privacy en beveiliging",
+        "state": {
+          "ok": "In orde",
+          "advice": "Advies",
+          "warning": "Waarschuwing"
+        }
+      },
+      "waste_toner": {
+        "name": "Restonerfles ruimte over"
+      },
+      "installed_options": {
+        "name": "Geïnstalleerde opties"
+      },
+      "print_queue": {
+        "name": "Wachtrij"
+      },
+      "last_jobs": {
+        "name": "Laatste opdracht"
+      }
+    },
+    "image": {
+      "picture": {
+        "name": "Afbeelding"
+      },
+      "panel_screen": {
+        "name": "Scherm bedieningspaneel"
+      }
+    },
+    "event": {
+      "alert": {
+        "name": "Melding",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "critical": "Kritiek",
+              "warning": "Waarschuwing",
+              "other": "Overig"
+            }
+          }
+        }
+      }
+    },
+    "binary_sensor": {
+      "online": {
+        "name": "Bereikbaar"
+      }
+    }
+  },
+  "issues": {
+    "needs_attention": {
+      "title": "{printer}: {reasons}",
+      "description": "Wat er aan de hand is: {reasons}.\n\nDeze melding verdwijnt vanzelf zodra de printer het probleem niet meer meldt (bijvoorbeeld na het plaatsen van nieuwe toner)."
+    }
+  }
+}

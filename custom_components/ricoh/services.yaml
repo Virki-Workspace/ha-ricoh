@@ -1,0 +1,79 @@
+get_settings:
+  fields:
+    device_id: {required: true, selector: {device: {integration: ricoh}}}
+    page: {required: true, example: ipv4, selector: {text: {}}}
+    as_admin: {default: true, selector: {boolean: {}}}
+get_form:
+  fields:
+    device_id: {required: true, selector: {device: {integration: ricoh}}}
+    page: {required: true, example: bonjour, selector: {text: {}}}
+set_settings:
+  fields:
+    device_id: {required: true, selector: {device: {integration: ricoh}}}
+    page: {required: true, example: bonjour, selector: {text: {}}}
+    changes: {required: true, example: '{"Bonjour": "Active"}', selector: {object: {}}}
+    confirm: {default: false, selector: {boolean: {}}}
+wim_call:
+  fields:
+    device_id: {required: true, selector: {device: {integration: ricoh}}}
+    method: {required: true, selector: {select: {options: [GET, POST]}}}
+    path: {required: true, example: websys/netw/getTcp.cgi, selector: {text: {}}}
+    data: {selector: {object: {}}}
+    form_page: {selector: {text: {}}}
+    raw: {default: false, selector: {boolean: {}}}
+    confirm: {default: false, selector: {boolean: {}}}
+address_book:
+  fields:
+    device_id: {required: true, selector: {device: {integration: ricoh}}}
+address_book_add:
+  fields:
+    device_id: {required: true, selector: {device: {integration: ricoh}}}
+    name: {required: true, example: Jan Jansen, selector: {text: {}}}
+    email: {example: jan@example.com, selector: {text: {type: email}}}
+    display_name: {selector: {text: {}}}
+    user_code: {selector: {text: {}}}
+    confirm: {default: false, selector: {boolean: {}}}
+address_book_update:
+  fields:
+    device_id: {required: true, selector: {device: {integration: ricoh}}}
+    entry_id: {required: true, selector: {number: {min: 1, max: 99999, mode: box}}}
+    changes: {required: true, example: '{"mail:address": "new@example.com"}', selector: {object: {}}}
+    confirm: {default: false, selector: {boolean: {}}}
+address_book_delete:
+  fields:
+    device_id: {required: true, selector: {device: {integration: ricoh}}}
+    entry_ids: {required: true, example: '[12, 13]', selector: {object: {}}}
+    confirm: {default: false, selector: {boolean: {}}}
+user_counters:
+  fields:
+    device_id: {required: true, selector: {device: {integration: ricoh}}}
+user_counters_reset:
+  fields:
+    device_id: {required: true, selector: {device: {integration: ricoh}}}
+    users: {example: '[3]', selector: {object: {}}}
+    confirm: {default: false, selector: {boolean: {}}}
+user_access:
+  fields:
+    device_id: {required: true, selector: {device: {integration: ricoh}}}
+user_access_set:
+  fields:
+    device_id: {required: true, selector: {device: {integration: ricoh}}}
+    user: {required: true, selector: {number: {min: 1, max: 99999999, mode: box}}}
+    allow: {required: true, example: '{"copier": true, "scanner": true, "fax": false}', selector: {object: {}}}
+    confirm: {default: false, selector: {boolean: {}}}
+explore:
+  fields:
+    device_id: {required: true, selector: {device: {integration: ricoh}}}
+    action: {default: result, selector: {select: {options: [start, result]}}}
+    as_admin: {default: true, selector: {boolean: {}}}
+    offset: {default: 0, selector: {number: {min: 0, max: 500, mode: box}}}
+    limit: {default: 8, selector: {number: {min: 1, max: 40, mode: box}}}
+privacy_review:
+  fields:
+    device_id: {required: true, selector: {device: {integration: ricoh}}}
+print:
+  fields:
+    device_id: {required: true, selector: {device: {integration: ricoh}}}
+    text: {example: "Shopping list", selector: {text: {multiline: true}}}
+    file: {example: /media/letter.pdf, selector: {text: {}}}
+    copies: {default: 1, selector: {number: {min: 1, max: 99, mode: box}}}

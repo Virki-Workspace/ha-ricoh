@@ -1,0 +1,449 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Impresora o multifunción Ricoh",
+        "description": "Dirección de la impresora. La cuenta de administrador es opcional (la lectura funciona sin ella). Cada impresora tiene su propia cuenta. SNMP: comunidad (v2c) o un usuario v3 con claves.",
+        "data": {
+          "host": "Dirección",
+          "username": "Usuario administrador",
+          "password": "Contraseña",
+          "snmp_community": "Comunidad SNMP",
+          "snmp_user": "Usuario SNMPv3",
+          "snmp_auth_key": "Clave de autenticación SNMPv3",
+          "snmp_priv_key": "Clave de privacidad SNMPv3"
+        }
+      },
+      "reconfigure": {
+        "title": "Cambiar impresora",
+        "description": "Cambie la dirección o las cuentas. La cuenta de administrador es la de la propia impresora (como en su página web); con ella la integración puede cambiar ajustes.",
+        "data": {
+          "host": "Dirección",
+          "username": "Usuario administrador",
+          "password": "Contraseña",
+          "snmp_community": "Comunidad SNMP",
+          "snmp_user": "Usuario SNMPv3",
+          "snmp_auth_key": "Clave de autenticación SNMPv3",
+          "snmp_priv_key": "Clave de privacidad SNMPv3"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "La impresora no responde ni por su página web ni por SNMP.",
+      "invalid_auth": "La impresora rechaza esta cuenta."
+    },
+    "abort": {
+      "already_configured": "Esta impresora ya está configurada.",
+      "reconfigure_successful": "Cambiado."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Opciones",
+        "data": {
+          "icon": "Icono (auto elige uno según el modelo)",
+          "protected_labels": "Campos protegidos (separados por comas; conservan su valor)",
+          "forbidden_words": "Palabras prohibidas en los campos de correo, escaneo y sistema (separadas por comas)"
+        }
+      }
+    }
+  },
+  "services": {
+    "get_settings": {
+      "name": "Leer ajustes",
+      "description": "Leer una página de ajustes.",
+      "fields": {
+        "device_id": {
+          "name": "Impresora",
+          "description": ""
+        },
+        "page": {
+          "name": "Página",
+          "description": ""
+        },
+        "as_admin": {
+          "name": "Como administrador",
+          "description": ""
+        }
+      }
+    },
+    "get_form": {
+      "name": "Leer formulario de edición",
+      "description": "Campos, valores y opciones de una página.",
+      "fields": {
+        "device_id": {
+          "name": "Impresora",
+          "description": ""
+        },
+        "page": {
+          "name": "Página",
+          "description": ""
+        }
+      }
+    },
+    "set_settings": {
+      "name": "Cambiar ajustes",
+      "description": "Sin confirmación solo una vista previa; con confirmación se envía y se vuelve a leer.",
+      "fields": {
+        "device_id": {
+          "name": "Impresora",
+          "description": ""
+        },
+        "page": {
+          "name": "Página",
+          "description": ""
+        },
+        "changes": {
+          "name": "Cambios",
+          "description": ""
+        },
+        "confirm": {
+          "name": "Confirmar",
+          "description": ""
+        }
+      }
+    },
+    "wim_call": {
+      "name": "Llamada WIM directa",
+      "description": "GET lee, POST cambia (primero vista previa).",
+      "fields": {
+        "device_id": {
+          "name": "Impresora",
+          "description": ""
+        },
+        "method": {
+          "name": "Método",
+          "description": ""
+        },
+        "path": {
+          "name": "Ruta",
+          "description": ""
+        },
+        "data": {
+          "name": "Formulario",
+          "description": ""
+        },
+        "form_page": {
+          "name": "Página para wimToken",
+          "description": ""
+        },
+        "confirm": {
+          "name": "Confirmar",
+          "description": ""
+        }
+      }
+    },
+    "address_book": {
+      "name": "Leer libreta de direcciones",
+      "description": "Todas las entradas (sin contraseñas).",
+      "fields": {
+        "device_id": {
+          "name": "Impresora",
+          "description": ""
+        }
+      }
+    },
+    "address_book_add": {
+      "name": "Libreta: añadir",
+      "description": "Añadir una persona con correo y/o código de usuario; primero vista previa.",
+      "fields": {
+        "device_id": {
+          "name": "Impresora",
+          "description": ""
+        },
+        "name": {
+          "name": "Nombre",
+          "description": ""
+        },
+        "email": {
+          "name": "Correo electrónico",
+          "description": ""
+        },
+        "display_name": {
+          "name": "Nombre en la tecla",
+          "description": ""
+        },
+        "user_code": {
+          "name": "Código de usuario",
+          "description": ""
+        },
+        "confirm": {
+          "name": "Confirmar",
+          "description": ""
+        }
+      }
+    },
+    "address_book_update": {
+      "name": "Libreta: cambiar",
+      "description": "Cambiar propiedades de una entrada; primero vista previa.",
+      "fields": {
+        "device_id": {
+          "name": "Impresora",
+          "description": ""
+        },
+        "entry_id": {
+          "name": "Entrada",
+          "description": ""
+        },
+        "changes": {
+          "name": "Cambios",
+          "description": ""
+        },
+        "confirm": {
+          "name": "Confirmar",
+          "description": ""
+        }
+      }
+    },
+    "address_book_delete": {
+      "name": "Libreta: eliminar",
+      "description": "Eliminar entradas; primero vista previa; no se puede deshacer.",
+      "fields": {
+        "device_id": {
+          "name": "Impresora",
+          "description": ""
+        },
+        "entry_ids": {
+          "name": "Entradas",
+          "description": ""
+        },
+        "confirm": {
+          "name": "Confirmar",
+          "description": ""
+        }
+      }
+    },
+    "user_counters": {
+      "name": "Contadores por usuario",
+      "description": "Contadores de páginas por código de usuario.",
+      "fields": {
+        "device_id": {
+          "name": "Impresora",
+          "description": ""
+        }
+      }
+    },
+    "user_counters_reset": {
+      "name": "Poner a cero contadores por usuario",
+      "description": "Poner a cero los contadores de usuarios (o de todos); primero vista previa.",
+      "fields": {
+        "device_id": {
+          "name": "Impresora",
+          "description": ""
+        },
+        "users": {
+          "name": "Usuarios",
+          "description": ""
+        },
+        "confirm": {
+          "name": "Confirmar",
+          "description": ""
+        }
+      }
+    },
+    "user_access": {
+      "name": "Acceso por usuario",
+      "description": "Qué funciones puede usar cada usuario.",
+      "fields": {
+        "device_id": {
+          "name": "Impresora",
+          "description": ""
+        }
+      }
+    },
+    "user_access_set": {
+      "name": "Cambiar acceso por usuario",
+      "description": "Permitir o bloquear funciones para un usuario; primero vista previa.",
+      "fields": {
+        "device_id": {
+          "name": "Impresora",
+          "description": ""
+        },
+        "user": {
+          "name": "Usuario",
+          "description": ""
+        },
+        "allow": {
+          "name": "Permitir",
+          "description": ""
+        },
+        "confirm": {
+          "name": "Confirmar",
+          "description": ""
+        }
+      }
+    },
+    "explore": {
+      "name": "Explorar páginas",
+      "description": "Recorre en segundo plano todas las páginas de la impresora (solo lectura, para desarrolladores); después lee el resultado por partes. También se guarda en /config/ricoh_explore.",
+      "fields": {
+        "device_id": {
+          "name": "Impresora",
+          "description": ""
+        },
+        "action": {
+          "name": "Iniciar o leer el resultado",
+          "description": ""
+        },
+        "as_admin": {
+          "name": "Como administrador",
+          "description": ""
+        },
+        "offset": {
+          "name": "Desde la página",
+          "description": ""
+        },
+        "limit": {
+          "name": "Número de páginas",
+          "description": ""
+        }
+      }
+    },
+    "privacy_review": {
+      "name": "Revisión de privacidad",
+      "description": "Solo lectura: consejos sobre DNS, servidor de hora, anuncios en la red y protocolos antiguos, con los ajustes a cambiar (valores respetuosos con la privacidad).",
+      "fields": {
+        "device_id": {
+          "name": "Impresora",
+          "description": ""
+        }
+      }
+    },
+    "print": {
+      "name": "Imprimir",
+      "description": "Imprime texto o un archivo PDF, PostScript o PCL de /config/www o /media (la impresora debe admitir el lenguaje).",
+      "fields": {
+        "device_id": {
+          "name": "Impresora",
+          "description": ""
+        },
+        "text": {
+          "name": "Texto",
+          "description": ""
+        },
+        "file": {
+          "name": "Archivo",
+          "description": ""
+        },
+        "copies": {
+          "name": "Copias",
+          "description": ""
+        }
+      }
+    }
+  },
+  "entity": {
+    "switch": {
+      "bonjour": {
+        "name": "Bonjour (descubrimiento AirPrint)"
+      },
+      "ssdp": {
+        "name": "Descubrimiento SSDP"
+      },
+      "smb": {
+        "name": "SMB (escanear a carpeta)"
+      },
+      "hide_personal_info": {
+        "name": "Ocultar datos personales en la web"
+      }
+    },
+    "number": {
+      "sleep_timer": {
+        "name": "Temporizador de reposo"
+      },
+      "web_logout": {
+        "name": "Cierre de sesión web"
+      }
+    },
+    "text": {
+      "time_server": {
+        "name": "Servidor de hora (NTP)"
+      }
+    },
+    "button": {
+      "test_page": {
+        "name": "Imprimir página de prueba"
+      },
+      "check_now": {
+        "name": "Comprobar ajustes y privacidad"
+      },
+      "explore": {
+        "name": "Explorar todas las páginas"
+      },
+      "print_report": {
+        "name": "Imprimir informe de estado"
+      },
+      "show_address_book": {
+        "name": "Mostrar libreta de direcciones"
+      },
+      "restart": {
+        "name": "Reiniciar impresora"
+      },
+      "cancel_job": {
+        "name": "Cancelar trabajo actual"
+      },
+      "cancel_all_jobs": {
+        "name": "Cancelar todos los trabajos"
+      }
+    },
+    "sensor": {
+      "clock_offset": {
+        "name": "Desfase del reloj"
+      },
+      "privacy_findings": {
+        "name": "Hallazgos de privacidad y seguridad",
+        "state": {
+          "ok": "Correcto",
+          "advice": "Consejo",
+          "warning": "Aviso"
+        }
+      },
+      "waste_toner": {
+        "name": "Espacio libre en el depósito de tóner residual"
+      },
+      "installed_options": {
+        "name": "Opciones instaladas"
+      },
+      "print_queue": {
+        "name": "Cola de impresión"
+      },
+      "last_jobs": {
+        "name": "Último trabajo"
+      }
+    },
+    "image": {
+      "picture": {
+        "name": "Imagen"
+      },
+      "panel_screen": {
+        "name": "Pantalla del panel"
+      }
+    },
+    "event": {
+      "alert": {
+        "name": "Alerta",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "critical": "Crítica",
+              "warning": "Advertencia",
+              "other": "Otra"
+            }
+          }
+        }
+      }
+    },
+    "binary_sensor": {
+      "online": {
+        "name": "En línea"
+      }
+    }
+  },
+  "issues": {
+    "needs_attention": {
+      "title": "{printer}: {reasons}",
+      "description": "Qué ocurre: {reasons}.\n\nEste aviso desaparece solo cuando la impresora deja de indicarlo (por ejemplo, tras colocar un cartucho nuevo)."
+    }
+  }
+}
