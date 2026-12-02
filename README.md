@@ -177,5 +177,5 @@ Updates: HACS checks this repository for new releases (tagged versions on GitHub
 Home Assistant; there is no separate download link to maintain.
 
 See **DEVELOPERS.md** for how the devices work (pages, saving, SNMP, device services) if you want to build on this,
-**DISCLAIMER.md** for the terms, **PAGES.md** for every page and field found per model, **COMPATIBILITY.md** for the models tested and the differences between generations, and **CREDITS.md** for the people
+**DISCLAIMER.md** for the terms, **CHANGELOG.md** for what changed in each version, **PAGES.md** for every page and field found per model, **COMPATIBILITY.md** for the models tested and the differences between generations, and **CREDITS.md** for the people
 and projects this builds on.
