@@ -332,7 +332,14 @@ class RicohSoap:
                 return [], []
             cap = await self._capability(sid, oids[0])          # the same for every object of a class (Ricoh.NET)
             names = [c.get("name", "") for c in cap if c.get("name") and (only is None or c.get("name") in only)]
-            return [await self._object_tolerant(sid, o, names) for o in oids], cap
+            out: list[DeviceObject] = []
+            for o in oids:                                    # learn the refused fields once, then skip them
+                obj = await self._object_tolerant(sid, o, names)
+                bad = set(filter(None, obj.fields.get("_unreadable", "").split(",")))
+                if bad:
+                    names = [n for n in names if n not in bad]
+                out.append(obj)
+            return out, cap
 
     async def _object_tolerant(self, sid: str, oid: int, names: list[str]) -> DeviceObject:
         """getObject with every field the capability lists; some firmwares (MP C3003, usageControl.userRestrict) refuse
