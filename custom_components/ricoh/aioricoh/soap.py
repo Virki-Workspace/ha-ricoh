@@ -341,7 +341,7 @@ class RicohSoap:
         try:
             return await self._object(sid, oid, names)
         except RicohSoapError as err:
-            if "BAD_PARAMETER" not in str(err):
+            if "BAD_PARAMETER" not in f"{err} {err.code or ''}":
                 raise
         obj, bad = None, []
         for n in names:

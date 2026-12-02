@@ -352,6 +352,13 @@ wording ("Paper Misfeed", "Jam") and are tested with sample texts only.
 
 ## 14. Lessons learned
 
+- **Polling wakes a sleeping device.** Every web request (and an administrator login above all) takes a Ricoh out of its
+  energy saver: it warms up, which is audible, and sleeps again a minute later. With the job list read every 2 minutes
+  the MP C3003 woke all day (02-12-2026). SNMP is answered by the network card without waking it, so since 0.7.4 the
+  integration reads SNMP first and, while the alert table shows "Energy Saver Mode", keeps the last web data (refreshed
+  at most every 3 hours) and skips the job list.
+- **A SOAP fault's code is not in its message:** `RicohSoapError.code` holds `COMMON_BAD_PARAMETER`; check both.
+
 - Read before write; always log out; one administrator session at a time per device.
 - Use the English pages; the labels are your stable keys.
 - Labels are not unique (e.g. "minute(s)"): fall back to field names.

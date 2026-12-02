@@ -1,4 +1,8 @@
-"""Polls one device: SNMP for exact toner, counters and alerts; the guest web page for status and trays."""
+"""Polls one device: SNMP for exact toner, counters and alerts; the guest web page for status and trays.
+
+Sleep-aware (0.7.4): a web request wakes a sleeping Ricoh (it warms up and goes back to sleep a minute later, which
+is audible). SNMP is answered by the network card without waking it. So while SNMP reports the energy saver, the web
+page and the job list are not read; the last web data is kept, and refreshed at most every WEB_REFRESH_WHILE_ASLEEP."""
 from __future__ import annotations
 
 import logging
@@ -16,6 +20,13 @@ from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, Upda
 from .const import CONF_SNMP_AUTH, CONF_SNMP_COMMUNITY, CONF_SNMP_PRIV, CONF_SNMP_USER, DEFAULT_SCAN_INTERVAL, DOMAIN
 
 _LOGGER = logging.getLogger(__name__)
+WEB_REFRESH_WHILE_ASLEEP = timedelta(hours=3)
+
+
+def asleep(snmp: dict | None) -> bool:
+    """True when the device reports its energy saver (sleep) mode over SNMP."""
+    return any("energy saver" in (a.get("text") or "").lower() or "sleep" in (a.get("text") or "").lower()
+               for a in (snmp or {}).get("alerts", []))
 
 
 class RicohCoordinator(DataUpdateCoordinator[dict]):
@@ -44,11 +55,19 @@ class RicohCoordinator(DataUpdateCoordinator[dict]):
             data["snmp"] = await self.snmp.status()
         except Exception as err:            # noqa: BLE001 - SNMP may be off; the web page still gives a lot
             _LOGGER.debug("%s: SNMP failed: %s", self.host, err)
-        try:
-            data["web"] = await self.wim.status()
-        except (RicohError, OSError, TimeoutError) as err:
-            _LOGGER.debug("%s: web status failed: %s", self.host, err)
-        if data["web"] and (not self.info or self._polls % 12 == 0):
+        from homeassistant.util import dt as dt_util
+        now = dt_util.utcnow()
+        prev = self.data or {}
+        data["asleep"] = asleep(data["snmp"])
+        if data["asleep"] and prev.get("web") and now - prev.get("web_read", now) < WEB_REFRESH_WHILE_ASLEEP:
+            data["web"], data["web_read"] = prev["web"], prev["web_read"]       # do not wake it for the web page
+        else:
+            try:
+                data["web"] = await self.wim.status()
+                data["web_read"] = now
+            except (RicohError, OSError, TimeoutError) as err:
+                _LOGGER.debug("%s: web status failed: %s", self.host, err)
+        if data["web"] and data.get("web_read") == now and (not self.info or self._polls % 12 == 0):
             try:
                 self.info = await self.wim.device_info()
             except (RicohError, OSError, TimeoutError) as err:
@@ -113,7 +132,7 @@ class RicohSettingsCoordinator(DataUpdateCoordinator[dict]):
 
 
 class RicohJobsCoordinator(DataUpdateCoordinator[dict]):
-    """The job queue and history (with user and file names: administrator), every 2 minutes."""
+    """The job queue and history (with user and file names: administrator), every 2 minutes while the device is awake."""
 
     def __init__(self, hass, entry, main: RicohCoordinator) -> None:
         super().__init__(hass, _LOGGER, name=f"{DOMAIN} jobs {entry.data[CONF_HOST]}",
@@ -123,6 +142,8 @@ class RicohJobsCoordinator(DataUpdateCoordinator[dict]):
     async def _async_update_data(self) -> dict:
         from .aioricoh.jobs import job_list
         m = self.main
+        if (m.data or {}).get("asleep") and self.data is not None:
+            return self.data                     # nothing prints while it sleeps; do not wake it
         w = RicohWim(m.host, m._session, username=m.wim.username, password=m.wim._password, timeout=60.0)
         try:
             return await job_list(w, admin=True)
