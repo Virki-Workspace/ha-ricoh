@@ -23,3 +23,8 @@ def test_dutch_explanations_merged():
 
 def test_unknown_message_passes_through():
     assert printer_messages({"functions": {"Copier": {"messages": ["Something new"]}}}, {}, "es") == ["Something new"]
+
+
+def test_tray_not_detected():
+    assert printer_messages({"functions": {"Printer": {"messages": ["Not Detected: Tray 1"]}}}, {}, "nl") == [
+        "lade 1 niet gevonden – duw hem helemaal dicht (Not Detected: Tray 1)"]

@@ -34,7 +34,8 @@ _KNOWN = [(re.compile(r"no paper:?\s*(.*)", re.I), "no_paper"), (re.compile(r"(?
           (re.compile(r"low:?\s*(\w+) toner", re.I), "low_toner"), (re.compile(r"(?:replace|empty|toner end):?\s*(\w+) toner", re.I), "toner_out"),
           (re.compile(r"independent-supplier toner|independent-supplier toner cartridge", re.I), "third_party"),
           (re.compile(r"waste toner.*(?:full|almost full)()", re.I), "waste"), (re.compile(r"cover open:?\s*(.*)", re.I), "cover"),
-          (re.compile(r"(?:add|load) staples()", re.I), "staples"), (re.compile(r"check you have a toner cartridge replacement()", re.I), "spare")]
+          (re.compile(r"(?:add|load) staples()", re.I), "staples"),
+          (re.compile(r"not detected:?\s*(.*)", re.I), "not_detected"), (re.compile(r"check you have a toner cartridge replacement()", re.I), "spare")]
 
 _TEXT = {
     "en": {"service": "the printer asks for a service visit (Call Service): contact the dealer; the code is on the "
@@ -45,7 +46,8 @@ _TEXT = {
            "the screen shows where", "low_toner": "{} toner low", "toner_out": "{} toner empty – replace the cartridge",
            "third_party": "a cartridge from another supplier is fitted; the printer cannot read its level",
            "waste": "waste toner bottle (almost) full – replace it", "cover": "a cover is open {} – close it",
-           "staples": "add staples", "tray": "Tray", "bypass": "Bypass tray", "spare": "make sure a spare cartridge is at hand"},
+           "staples": "add staples", "tray": "Tray", "bypass": "Bypass tray", "spare": "make sure a spare cartridge is at hand",
+           "not_detected": "{} not detected – push it in fully"},
     "nl": {"service": "de printer vraagt om een monteur (Call Service): bel de leverancier; de code staat op het "
                       "scherm van de printer",
            "toner": "{colour} toner bijna op: bestel een nieuwe cartridge", "alert": "{text}",
@@ -54,7 +56,8 @@ _TEXT = {
            "eruit; het scherm laat zien waar", "low_toner": "{} toner bijna op", "toner_out": "{} toner op – "
            "vervang de cartridge", "third_party": "er zit een cartridge van een andere leverancier in; de printer kan "
            "het niveau niet lezen", "waste": "restonerfles (bijna) vol – vervangen", "cover": "er staat een klep "
-           "open {} – sluit hem", "staples": "nietjes bijvullen", "tray": "lade", "bypass": "handinvoer", "spare": "zorg dat er een reservecartridge klaarligt"},
+           "open {} – sluit hem", "staples": "nietjes bijvullen", "tray": "lade", "bypass": "handinvoer", "spare": "zorg dat er een reservecartridge klaarligt",
+           "not_detected": "{} niet gevonden – duw hem helemaal dicht"},
     "es": {"service": "la impresora pide una visita técnica (Call Service): llame al distribuidor; el código aparece "
                       "en la pantalla de la impresora",
            "toner": "tóner {colour} casi vacío: pida un cartucho nuevo", "alert": "{text}",
@@ -63,7 +66,8 @@ _TEXT = {
            "la pantalla indica dónde", "low_toner": "tóner {} bajo", "toner_out": "tóner {} agotado – cambie el "
            "cartucho", "third_party": "hay un cartucho de otro proveedor; la impresora no puede leer su nivel",
            "waste": "botella de tóner residual (casi) llena – cámbiela", "cover": "hay una tapa abierta {} – ciérrela",
-           "staples": "reponga grapas", "tray": "bandeja", "bypass": "bandeja manual", "spare": "tenga un cartucho de repuesto a mano"},
+           "staples": "reponga grapas", "tray": "bandeja", "bypass": "bandeja manual", "spare": "tenga un cartucho de repuesto a mano",
+           "not_detected": "{} no detectada – empújela hasta el fondo"},
 }
 
 
