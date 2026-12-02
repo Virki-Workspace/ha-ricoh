@@ -1,4 +1,8 @@
-# aioricoh
+# Ricoh for Home Assistant
+
+*English · [Nederlands](README.nl.md) · [Español](README.es.md)*
+
+Home Assistant integration `ricoh` and Python library `aioricoh`.
 
 **Ricoh — printers and multifunctionals** (also Savin, Lanier, Gestetner, Nashuatec)
 
@@ -20,7 +24,7 @@ InfoPrint). Their web interface, *Web Image Monitor* (WIM), and SNMP are the sam
 | Status, alerts ("Call Service"), toner per colour, trays | yes (web page and SNMP) | yes |
 | Page counters, serial number, firmware versions | yes | yes |
 | Network (IPv4, DHCP, host name, DNS), Bonjour, AirPrint, email, SMB, syslog, webpage | read | read and change |
-| SSL/TLS, SNMP, device certificate, machine reset | no | through the general call (page paths still to be mapped per model, see COMPATIBILITY.md) |
+| SSL/TLS, SNMP, device certificate, machine reset | no | through the general call; every page and field per model is listed in PAGES.md |
 | Address book, counters and access per user | no | yes (Ricoh's device services) |
 
 Every change goes through the page's own form, the way a browser sends it: the client reads the edit page, changes only
@@ -84,7 +88,7 @@ user `admin` and an empty password: change that on the printer first. You can ad
 ### What you get
 
 One entry per printer, each with its own optional administrator account and SNMP credentials. Entities: status (with alerts, functions and trays as attributes), toner per colour in %, page counters,
-and *Needs attention* (Call Service, toner near end, critical alert). The device icon is chosen from the model (office
+and *Needs attention* (every message the printer shows, with what to do). The device icon is chosen from the model (office
 MFP, small MFP, printer, production) and can be changed per printer in the options. Languages: English, Dutch and Spanish (Home Assistant follows the user's language); the printer's own pages are always read in English, so field names are the same on every device.
 
 The integration bundles the library in `custom_components/ricoh/aioricoh`, so it installs without PyPI (it only asks
@@ -110,6 +114,9 @@ With the administrator account the device page also gets **controls** (Configura
 | Button *Restart printer* | restarts the device ("Reset the Machine"), as its own web page does; jobs in progress stop |
 | Image *Panel screen* | what the operation panel shows now (MP generation, "Screen Monitoring") |
 | Event *Alert* | one event per new alert (paper jam, toner, Call Service); the logbook shows how often each happens |
+| Buttons *Cancel current print job*, *Cancel all print jobs* | the device's own "Reset Printer Job" |
+| Sensors *Print queue* and *Last job* | jobs waiting now and the job history (type, document, user, pages, result) |
+| Binary sensor *Needs attention* | every message the printer shows (paper jam, paper out, cover open, toner low or empty, third-party toner, waste toner full, service call) with a short explanation and what to do, in English, Dutch and Spanish |
 | Binary sensor *Online* | whether the device answers; its history shows outages |
 | Paper trays | attributes `size` (A4, A3, SRA3 …), `paper_type`, `size_mm`, sheets and capacity |
 
@@ -118,8 +125,8 @@ Controls act at once, like every switch in Home Assistant, and are logged with t
 not controls: change those with `ricoh.set_settings`, which previews first. Controls are read every 6 hours (and when
 you press *Check settings and privacy*), each time with a short administrator session that is closed right away.
 
-Faults (Call Service, toner near end, critical alerts) also appear under *Settings › Repairs* and disappear by
-themselves. Grouping on the device page: *Sensors* for daily use (status, toner, paper), *Controls* (test page, status
+The same messages also appear under *Settings › Repairs* and disappear by themselves once the printer no longer
+reports them. Grouping on the device page: *Sensors* for daily use (status, toner, paper), *Controls* (test page, status
 report), *Configuration* (settings), *Diagnostics* (counters, firmware, options, findings, explorer).
 
 **Statistics:** the page counters are long-term statistics, so a *statistics-graph* card with `stat_types: [change]`
@@ -170,5 +177,5 @@ Updates: HACS checks this repository for new releases (tagged versions on GitHub
 Home Assistant; there is no separate download link to maintain.
 
 See **DEVELOPERS.md** for how the devices work (pages, saving, SNMP, device services) if you want to build on this,
-**DISCLAIMER.md** for the terms, **COMPATIBILITY.md** for the models tested and the differences between generations, and **CREDITS.md** for the people
+**DISCLAIMER.md** for the terms, **PAGES.md** for every page and field found per model, **COMPATIBILITY.md** for the models tested and the differences between generations, and **CREDITS.md** for the people
 and projects this builds on.
