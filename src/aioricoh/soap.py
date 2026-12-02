@@ -332,7 +332,34 @@ class RicohSoap:
                 return [], []
             cap = await self._capability(sid, oids[0])          # the same for every object of a class (Ricoh.NET)
             names = [c.get("name", "") for c in cap if c.get("name")]
-            return [await self._object(sid, o, names) for o in oids], cap
+            return [await self._object_tolerant(sid, o, names) for o in oids], cap
+
+    async def _object_tolerant(self, sid: str, oid: int, names: list[str]) -> DeviceObject:
+        """getObject with every field the capability lists; some firmwares (MP C3003, usageControl.userRestrict) refuse
+        the whole request with COMMON_BAD_PARAMETER when one listed field is not readable. Then the fields are read one
+        by one and the refused ones are left out (named in obj.fields['_unreadable'])."""
+        try:
+            return await self._object(sid, oid, names)
+        except RicohSoapError as err:
+            if "BAD_PARAMETER" not in str(err):
+                raise
+        obj, bad = None, []
+        for n in names:
+            try:
+                one = await self._object(sid, oid, [n])
+            except RicohSoapError:
+                bad.append(n)
+                continue
+            if obj is None:
+                obj = one
+            else:
+                obj.fields.update(one.fields)
+                obj.types.update(one.types)
+        if obj is None:
+            raise RicohSoapError(f"getObject: no readable field on object {oid}")
+        if bad:
+            obj.fields["_unreadable"] = ",".join(bad)
+        return obj
 
     async def _update(self, sid: str, obj: DeviceObject, cls: str, values: dict[str, str], replace_all: bool) -> str:
         root, call = self._dm("updateObject", sid)
@@ -403,7 +430,7 @@ class RicohSoap:
         async with self._sess(NS_DM, "/DH/devicemanagement", write=True) as sid:
             cap = await self._capability(sid, oid)
             names = [c["name"] for c in cap if c.get("name")]
-            obj = await self._object(sid, oid, names)
+            obj = await self._object_tolerant(sid, oid, names)
             values = dict(obj.fields)
             for fn, ok in allow.items():
                 for f in ACCESS_FIELDS[fn]:

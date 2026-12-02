@@ -53,13 +53,22 @@ messages block, and a few pages that exist on one generation only. The parser do
 The SP C360SNw, a small printer, uses the same Web Image Monitor (frameset, login, page names) as the large MFPs, so
 the library works unchanged; it simply has fewer pages.
 
-## Not yet mapped (needs one capture per generation with the administrator account)
+## Mapped since, and what is still open (02-12-2026)
 
-- Edit pages for SSL/TLS (TLS versions), SNMP, device certificate (create request, install signed certificate), machine
-  reset. Until then they are reachable through the general call (`RicohWim.raw()`), not through named helpers.
-- The address book and per-user counters and access through `/DH/` are implemented after Ricoh.NET and ricoh-ldap-sync
-  and the services answer on both generations, but reading and writing them needs an account: not yet tested here.
-- Whether `/DH/devicemanagement` `updateObject` can also change network settings.
+- **SSL/TLS, SNMP, device and root certificate pages are mapped** as administrator on all three models (fields and
+  choices in PAGES.md: `getSSLConfig`, `getSnmp`, `getSnmpV3`, `getMCertificateTop`, `getSiteCertConfig`). They can be
+  read with `ricoh.get_settings` and changed with `ricoh.set_settings` (preview first). They are deliberately **not**
+  switches in Home Assistant: a wrong TLS or SNMP setting can lock out the browser or the integration itself.
+- **Machine reset** is a button (*Restart printer*); **cancel print jobs** too (DEVELOPERS.md section 11).
+- **Certificates** (create a request on the device, install the signed certificate) are read-only mapped; installing is
+  not built yet (needs a CA route and a test device).
+- **Address book and user counters** through `/DH/` read correctly on the MP C3003 (tested 02-12-2026 with the
+  administrator account). **Access per user** failed there with `COMMON_BAD_PARAMETER` because the device refuses one of
+  the fields it lists itself; since 0.7.3 such fields are read one by one and the refused ones skipped. Writing (add,
+  change, delete, reset) is implemented but not yet tested on a device.
+- **`/DH/devicemanagement` `updateObject` for network settings** is not explored: it would mean changing a setting on a
+  device to see what happens, and the web pages already change network settings with a preview and a read-back. A
+  read-only look at which network objects `getObjects` lists is possible without risk.
 
 ## Reported by others (not tested here)
 
