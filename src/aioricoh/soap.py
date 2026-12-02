@@ -325,13 +325,13 @@ class RicohSoap:
             obj.types[_text(f, "name")] = _text(f, "type")
         return obj
 
-    async def _read_class(self, cls: str) -> tuple[list[DeviceObject], list[dict[str, str]]]:
+    async def _read_class(self, cls: str, only: set[str] | None = None) -> tuple[list[DeviceObject], list[dict[str, str]]]:
         async with self._sess(NS_DM, "/DH/devicemanagement", write=False) as sid:
             oids = await self._objects(sid, cls)
             if not oids:
                 return [], []
             cap = await self._capability(sid, oids[0])          # the same for every object of a class (Ricoh.NET)
-            names = [c.get("name", "") for c in cap if c.get("name")]
+            names = [c.get("name", "") for c in cap if c.get("name") and (only is None or c.get("name") in only)]
             return [await self._object_tolerant(sid, o, names) for o in oids], cap
 
     async def _object_tolerant(self, sid: str, oid: int, names: list[str]) -> DeviceObject:
@@ -411,7 +411,8 @@ class RicohSoap:
 
     async def user_access(self) -> list[dict]:
         """Per user: which functions are allowed. The device stores restrictions; we turn them around."""
-        objs, _ = await self._read_class(USER_ACCESS)
+        need = {f for fs in ACCESS_FIELDS.values() for f in fs} | {"authName", "userName", "name"}
+        objs, _ = await self._read_class(USER_ACCESS, only=need)   # only these: the MP C3003 is slow per field
         out = []
         for o in objs:
             allowed = {}
