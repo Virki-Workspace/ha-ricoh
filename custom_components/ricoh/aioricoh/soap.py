@@ -15,6 +15,8 @@ time limit runs out. Use the async context managers, which always close.
 """
 from __future__ import annotations
 
+import logging
+import time
 import base64
 import contextlib
 import re
@@ -50,6 +52,8 @@ ACCESS_FIELDS = {"copier": ("copyMono", "copyBlack", "copyTwin", "copyFull"), "p
 TABS = {letter: str(i + 2) for i, group in enumerate(("AB", "CD", "EF", "GH", "IJK", "LMN", "OPQ", "RST", "UVW", "XYZ"))
         for letter in group}
 
+
+_LOG = logging.getLogger(__name__)
 
 class RicohSoapError(Exception):
     def __init__(self, message: str, code: str | None = None):
@@ -147,12 +151,15 @@ class RicohSoap:
     async def _call(self, ns: str, path: str, method: str, root: ET.Element) -> ET.Element:
         data = _serialise(root)
         headers = {"Content-Type": "text/xml; charset=utf-8", "SOAPAction": f"{ns}#{method}"}
+        t0 = time.monotonic()
         try:
             async with self._session.post(self.base + path, data=data, headers=headers, ssl=self._ssl,
                                           timeout=self._timeout) as r:
                 body, status = await r.read(), r.status
         except (aiohttp.ClientError, TimeoutError) as err:
+            _LOG.debug("%s %s: %s after %.1f s", self.base, method, type(err).__name__, time.monotonic() - t0)
             raise RicohSoapError(f"{method}: {type(err).__name__}: {err}") from err
+        _LOG.debug("%s %s: HTTP %s in %.1f s", self.base, method, status, time.monotonic() - t0)
         if b"<!DOCTYPE" in body[:500] or b"<!ENTITY" in body:
             raise RicohSoapError(f"{method}: refused a response with a DTD")
         try:
@@ -163,6 +170,7 @@ class RicohSoap:
         if fault is not None:
             code = next((e.text for e in fault.iter() if _local(e) == "errorCode"), None)
             desc = next((e.text for e in fault.iter() if _local(e) in ("errorDescription", "faultstring")), None)
+            _LOG.debug("%s %s: fault %s", self.base, method, code or desc)
             raise RicohSoapError(f"{method}: {desc or code or 'SOAP fault'}", code)
         if status != 200:
             raise RicohSoapError(f"{method}: HTTP {status}")

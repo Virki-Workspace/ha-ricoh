@@ -3,6 +3,12 @@
 All notable changes to the Ricoh integration and the `aioricoh` library. The newest version is on top. Versions follow
 [semantic versioning](https://semver.org/); each version is a tagged release on GitHub, which HACS offers as an update.
 
+## 0.7.7 – 2026-12-02
+
+### Added
+- Debug log of every call to Ricoh's device services (address book, user counters, access per user): method, HTTP
+  status or fault code, and the time it took. Turn it on with the logger `custom_components.ricoh` at level debug.
+
 ## 0.7.6 – 2026-12-02
 
 ### Fixed
