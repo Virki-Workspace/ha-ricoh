@@ -3,6 +3,13 @@
 All notable changes to the Ricoh integration and the `aioricoh` library. The newest version is on top. Versions follow
 [semantic versioning](https://semver.org/); each version is a tagged release on GitHub, which HACS offers as an update.
 
+## 0.7.8 – 2026-12-02
+
+### Fixed
+- **Access per user** answers on the MP C3003. Measured with the 0.7.7 log: login 8 s, about 25 calls of 1 s, total
+  about 40 s; but one entry refused every field, and that failed the whole list. Such entries are now skipped (logged
+  at debug level) and the other users are returned.
+
 ## 0.7.7 – 2026-12-02
 
 ### Added
@@ -12,8 +19,8 @@ All notable changes to the Ricoh integration and the `aioricoh` library. The new
 ## 0.7.6 – 2026-12-02
 
 ### Fixed
-- **Access per user** (`ricoh.user_access`) answers in time on devices that are slow and refuse a field they list
-  themselves (MP C3003): the refused fields are learned on the first user and skipped for the others.
+- Access per user (`ricoh.user_access`) learns the fields a device refuses on the first user and skips them for the
+  others. (It still did not answer on the MP C3003; see 0.7.8.)
 
 ### Added
 - The message "Not Detected: Tray n" (tray not pushed in) is explained in English, Dutch and Spanish.

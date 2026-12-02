@@ -344,6 +344,10 @@ class RicohSoap:
             for o in oids:                                    # learn the refused fields once, then skip them
                 obj = await self._object_tolerant(sid, o, names)
                 bad = set(filter(None, obj.fields.get("_unreadable", "").split(",")))
+                readable = [k for k in obj.fields if k != "_unreadable"]
+                if not readable:
+                    _LOG.debug("%s %s: object %s has no readable field; skipped", self.base, cls, o)
+                    continue                                  # refused as a whole: not a reason to forget its fields
                 if bad:
                     names = [n for n in names if n not in bad]
                 out.append(obj)
@@ -370,8 +374,8 @@ class RicohSoap:
             else:
                 obj.fields.update(one.fields)
                 obj.types.update(one.types)
-        if obj is None:
-            raise RicohSoapError(f"getObject: no readable field on object {oid}")
+        if obj is None:                                  # e.g. an empty or built-in entry: skip it, keep the rest
+            obj = DeviceObject(oid, "", "")
         if bad:
             obj.fields["_unreadable"] = ",".join(bad)
         return obj
