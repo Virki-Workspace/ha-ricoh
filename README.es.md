@@ -33,6 +33,10 @@ La integración está en inglés, neerlandés y español; Home Assistant usa el 
 
 ## Instalar con HACS (recomendado)
 
+[![Abra su Home Assistant y muestre el repositorio de Ricoh en el Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=Virki-Workspace&repository=ha-ricoh&category=integration)
+
+El botón abre este repositorio en el Marketplace de su propio Home Assistant (versión 2026.11 o posterior). Si Home Assistant aún no conoce el repositorio, añádalo primero como se indica abajo.
+
 1. En Home Assistant abra **HACS** (en versiones recientes **Marketplace**, en Ajustes).
 2. Arriba a la derecha elija **⋮ › Repositorios personalizados** (*Custom repositories*).
 3. Pegue `https://github.com/Virki-Workspace/ha-ricoh`, elija el tipo **Integración** y pulse **Añadir**.

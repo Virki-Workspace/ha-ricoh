@@ -5,6 +5,10 @@ All notable changes to the Ricoh integration and the `aioricoh` library. The new
 
 ## Unreleased
 
+### Added
+- README (English, Dutch, Spanish): a My Home Assistant button that opens this repository in the
+  Marketplace (Home Assistant 2026.11 or later).
+
 ### Changed
 - Access per user asks the device only for the list of restrictable fields (one call) instead of reading every
   application restriction; on the MP C3003 those entries refuse every field, which cost about 20 seconds.

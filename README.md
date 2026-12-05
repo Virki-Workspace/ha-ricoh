@@ -60,6 +60,10 @@ airprint syslog ssh webpage extended_security scan_send printer_basic`; any othe
 
 ### Install through HACS (recommended)
 
+[![Open your Home Assistant instance and show the Ricoh repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=Virki-Workspace&repository=ha-ricoh&category=integration)
+
+The button opens this repository in the Marketplace of your own Home Assistant (version 2026.11 or later). If Home Assistant does not know the repository yet, add it first as described below.
+
 HACS is the community store for Home Assistant (called *Marketplace* in recent Home Assistant versions). Until this
 integration is in the HACS default list, add it as a custom repository:
 
