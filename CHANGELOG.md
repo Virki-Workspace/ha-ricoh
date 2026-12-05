@@ -5,7 +5,12 @@ All notable changes to the Ricoh integration and the `aioricoh` library. The new
 
 ## Unreleased
 
+## 0.7.9 – 2026-12-05
+
 ### Added
+- Brand images (icon and logo, normal and high resolution, transparent background) in
+  `custom_components/ricoh/brand/`, so Home Assistant 2026.3 or later and the Marketplace show the Ricoh logo. Made
+  from the public-domain Ricoh wordmark on Wikimedia Commons; the wordmark is a trademark of Ricoh.
 - README (English, Dutch, Spanish): a My Home Assistant button that opens this repository in the
   Marketplace (Home Assistant 2026.11 or later).
 
